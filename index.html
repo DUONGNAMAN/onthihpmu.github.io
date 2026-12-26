@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedPrep HP v2 - Ôn thi Trắc nghiệm & Công thức Y khoa</title>
+  <style>
+    :root {
+      --primary: #0b63ce;
+      --primary-dark: #08499a;
+      --primary-light: #e8f2ff;
+      --accent: #00a896;
+      --danger: #d93025;
+      --warning: #f29900;
+      --success: #1e8e3e;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1c2b3a;
+      --muted: #5f7082;
+      --border: #dce4ee;
+      --radius: 12px;
+      --shadow: 0 4px 14px rgba(11, 99, 206, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .brand-badge {
+      background: rgba(255,255,255,0.22);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+    }
+    main {
+      max-width: 1260px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.18rem;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--text); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.84rem; color: var(--muted); }
+    .stat-val { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); }
+    .btn-accent:hover { background: #008c7d; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-danger { background: var(--danger); }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    input[type="text"], input[type="url"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select { margin-bottom: 0; flex: 1; min-width: 180px; }
+    .doc-item, .formula-item, .subject-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fbfdff;
+    }
+    .doc-meta { font-size: 0.82rem; color: var(--muted); margin: 4px 0 8px; }
+    .doc-summary {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .formula-expr {
+      background: #eef6ff;
+      border: 1px dashed var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 8px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-right: 4px;
+    }
+    .badge-accent { background: #e0f5f2; color: #007366; }
+    /* Flashcard for Formula Practice */
+    .flashcard {
+      background: linear-gradient(145deg, #ffffff, #f0f6ff);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      text-align: center;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin-bottom: 16px;
+    }
+    .flashcard:hover { transform: translateY(-2px); }
+    .flashcard-title { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; }
+    .flashcard-answer {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 600px;
+      display: none;
+    }
+    .flashcard-answer.show { display: block; animation: fadeIn 0.2s ease; }
+    /* Quiz Styles */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .timer {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: #fdecec;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .q-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-dot.current { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+    .q-dot.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-dot.flagged { border: 2px solid var(--warning); }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+    .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f1f8e9;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .exam-tile {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary-light); color: var(--primary-dark); }
+    #code-editor {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.85rem;
+      min-height: 360px;
+      background: #1e242b;
+      color: #e6edf3;
+      border-radius: 8px;
+      padding: 14px;
+      line-height: 1.45;
+    }
+    #preview-frame {
+      width: 100%;
+      min-height: 360px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>🩺 MedPrep HP</span>
+        <span class="brand-badge">v2.0 • Đầy đủ tính năng</span>
+      </div>
+      <nav id="main-nav">
+        <button class="active" data-tab="dashboard">Tổng quan</button>
+        <button data-tab="docs">Tải bài học</button>
+        <button data-tab="subjects">Môn học đã gộp</button>
+        <button data-tab="formulas">Công thức & Phòng luyện</button>
+        <button data-tab="exams">10 Đề thi / Môn (30p)</button>
+        <button data-tab="quiz">Phòng thi</button>
+        <button data-tab="editor">Code Editor</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Bài kiểm tra đã hoàn thành</div>
+          <div class="stat-val" id="stat-total-tests">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Điểm trung bình</div>
+          <div class="stat-val" id="stat-avg-score">0.0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Chuỗi ngày ôn tập</div>
+          <div class="stat-val" id="stat-streak">0 ngày</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tài liệu / Công thức</div>
+          <div class="stat-val" id="stat-docs">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>⚡ Luyện nhanh hôm nay</h2>
+          <p style="margin-bottom:14px; color:var(--muted);">Chọn chế độ kiểm tra hoặc mở phòng luyện công thức:</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="startExam('daily')">🔥 Daily Test (15 câu / 10p)</button>
+            <button class="btn" onclick="startExam('full')">📝 Đề tổng hợp (40 câu / 20p)</button>
+            <button class="btn btn-outline" onclick="switchTab('formulas')">📐 Phòng luyện công thức</button>
+            <button class="btn btn-outline" onclick="switchTab('exams')">🗂️ Bộ 10 đề / môn (30p)</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>📚 Lịch sử làm bài gần đây</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Ngày</th><th>Chế độ</th><th>Đúng</th><th>Điểm</th></tr>
+              </thead>
+              <tbody id="history-body">
+                <tr><td colspan="4" style="color:var(--muted); text-align:center;">Chưa có dữ liệu làm bài.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: UPLOAD DOCUMENTS -->
+    <section id="tab-docs" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📤 Tải bài học / Đề thi lên & Gắn vào Môn học</h2>
+          <label for="doc-title">Tiêu đề bài học</label>
+          <input type="text" id="doc-title" placeholder="VD: Sinh lý hệ tuần hoàn - Bài 2" />
+
+          <label for="doc-subject">Môn học (tự động gộp vào tab Môn học đã gộp)</label>
+          <input type="text" id="doc-subject" list="subject-datalist" placeholder="Chọn hoặc nhập tên môn mới..." />
+          <datalist id="subject-datalist">
+            <option value="Giải phẫu"></option>
+            <option value="Sinh lý"></option>
+            <option value="Hóa sinh"></option>
+            <option value="Sinh học - Di truyền"></option>
+            <option value="Vi sinh"></option>
+            <option value="Dược lý"></option>
+          </datalist>
+
+          <label for="doc-link">Link đề thi / Tài liệu (tùy chọn)</label>
+          <input type="url" id="doc-link" placeholder="https://..." />
+
+          <label for="doc-file">Chọn tệp (Ảnh, PDF, TXT)</label>
+          <input type="file" id="doc-file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp" style="margin-bottom:12px;" />
+
+          <label for="doc-notes">Nội dung / Tóm tắt bài học</label>
+          <textarea id="doc-notes" placeholder="Dán ý chính bài học để lưu vào môn và tự động làm nguồn tạo bộ 10 đề thi..."></textarea>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="generateSummaryTemplate()">✨ Tạo khung tóm tắt chuẩn Y khoa</button>
+            <button class="btn" onclick="saveDocument()">💾 Lưu bài học & Gộp vào môn</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🗂️ Tất cả bài học đã tải gần đây</h2>
+          <div class="filter-bar">
+            <input type="text" id="doc-search" placeholder="Tìm bài học..." oninput="renderDocs()" />
+            <select id="doc-filter-subject" onchange="renderDocs()"><option value="">Tất cả môn</option></select>
+          </div>
+          <div id="docs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GROUPED SUBJECTS -->
+    <section id="tab-subjects" class="tab-panel">
+      <div class="card">
+        <h2>📚 Môn học đã gộp (Tự động phân nhóm theo từng môn)</h2>
+        <p style="color:var(--muted); margin-bottom:14px; font-size:0.9rem;">Mọi bài học bạn tải lên có cùng tên môn sẽ được tự động gom lại thành một mục riêng tại đây. Bạn có thể bấm thẳng <strong>"Tạo 10 đề thi (30p)"</strong> cho bất kỳ môn nào.</p>
+        <div id="subjects-container" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FORMULAS & PRACTICE ROOM -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>➕ Bổ sung công thức ghi nhớ</h2>
+          <label for="f-name">Tên công thức / Chỉ số</label>
+          <input type="text" id="f-name" placeholder="VD: Cung lượng tim (CO)" />
+
+          <label for="f-subject">Môn học</label>
+          <input type="text" id="f-subject" list="subject-datalist" placeholder="VD: Sinh lý" />
+
+          <label for="f-expr">Biểu thức / Công thức</label>
+          <input type="text" id="f-expr" placeholder="VD: CO = HR × SV" />
+
+          <label for="f-note">Giải thích đại lượng & Lưu ý ghi nhớ</label>
+          <textarea id="f-note" placeholder="VD: HR: tần số tim (nhịp/phút), SV: thể tích tâm thu (mL/nhịp)..."></textarea>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="saveFormula()">💾 Lưu công thức</button>
+            <button class="btn btn-outline btn-sm" onclick="exportFormulasJSON()">⬇ Xuất file JSON</button>
+            <label class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">
+              ⬆ Nhập JSON <input type="file" accept=".json" style="display:none;" onchange="importFormulasJSON(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🔍 Lọc & Danh sách công thức</h2>
+          <div class="filter-bar">
+            <input type="text" id="f-search" placeholder="Tìm tên hoặc công thức..." oninput="renderFormulas()" />
+            <select id="f-filter-subject" onchange="renderFormulas()"><option value="">Tất cả môn</option></select>
+          </div>
+          <div id="formulas-list" style="max-height:460px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- FORMULA PRACTICE ROOM -->
+      <div class="card">
+        <h2>🧠 Phòng luyện công thức ghi nhớ (Flashcard & Tự kiểm tra)</h2>
+        <div class="filter-bar">
+          <select id="fp-subject" onchange="initFormulaPractice()"><option value="">Tất cả môn học</option></select>
+          <button class="btn btn-accent btn-sm" onclick="initFormulaPractice(true)">🔀 Xáo trộn thẻ</button>
+          <button class="btn btn-outline btn-sm" onclick="nextFormulaCard()">Thẻ tiếp theo ➡</button>
+          <span id="fp-counter" style="font-size:0.88rem; color:var(--muted); font-weight:600;"></span>
+        </div>
+
+        <div class="flashcard" onclick="toggleFormulaAnswer()">
+          <div id="fp-badge" class="badge badge-accent" style="margin-bottom:8px;">Môn học</div>
+          <div id="fp-question" class="flashcard-title">Bấm để xem công thức...</div>
+          <div style="font-size:0.85rem; color:var(--muted);">(Nhấp vào thẻ để lật xem đáp án & giải thích)</div>
+          <div id="fp-answer" class="flashcard-answer">
+            <div id="fp-expr" class="formula-expr"></div>
+            <p id="fp-note" style="font-size:0.9rem; color:var(--text);"></p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-danger btn-sm" onclick="markFormulaCard(false)">😕 Chưa nhớ (Ôn lại sau)</button>
+          <button class="btn btn-accent btn-sm" onclick="markFormulaCard(true)">✅ Đã thuộc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 10 EXAMS GENERATOR PER SUBJECT (30 MIN) -->
+    <section id="tab-exams" class="tab-panel">
+      <div class="card">
+        <h2>🗂️ Tạo bộ 10 đề thi riêng theo từng môn (Giới hạn 30 phút / đề)</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Chọn một môn học đã tải bài lên hoặc có sẵn trong ngân hàng câu hỏi. Hệ thống sẽ tạo ngay <strong>10 mã đề đã xáo trộn thứ tự câu hỏi và kiến thức</strong>, mỗi đề giới hạn đúng <strong>30 phút</strong>.</p>
+        <div class="filter-bar">
+          <select id="exam-gen-subject"><option value="">-- Chọn môn học --</option></select>
+          <label style="margin:0; font-size:0.85rem; display:flex; align-items:center; gap:6px;">
+            Số câu/đề:
+            <input type="number" id="exam-gen-count" value="20" min="5" max="40" style="width:80px; margin:0;" />
+          </label>
+          <button class="btn btn-accent" onclick="generate10ExamsForSubject()">⚡ Tạo ngay 10 đề thi (30p/đề)</button>
+        </div>
+      </div>
+      <div id="generated-exams-container"></div>
+    </section>
+
+    <!-- TAB 6: ACTIVE QUIZ ROOM -->
+    <section id="tab-quiz" class="tab-panel">
+      <div id="quiz-setup" class="card">
+        <h2>🧪 Phòng luyện thi Trắc nghiệm</h2>
+        <p style="color:var(--muted); margin-bottom:16px;">Bạn có thể làm bài nhanh tại đây hoặc chọn bất kỳ đề nào trong mục <strong>10 Đề thi / Môn (30p)</strong>.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-accent" onclick="startExam('daily')">🔥 Daily Test (15 câu - 10 phút)</button>
+          <button class="btn" onclick="startExam('full')">📝 Đề tổng hợp (40 câu - 20 phút)</button>
+        </div>
+      </div>
+
+      <div id="quiz-active" class="card" style="display:none;">
+        <div class="quiz-header">
+          <div>
+            <strong id="quiz-mode-title">Bài kiểm tra</strong>
+            <span id="quiz-progress" style="color:var(--muted); margin-left:10px; font-size:0.9rem;">Câu 1 / 15</span>
+          </div>
+          <div class="timer" id="quiz-timer">30:00</div>
+        </div>
+        <div class="q-palette" id="q-palette"></div>
+        <div id="q-container"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="prevQuestion()">⬅ Câu trước</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleFlag()">🚩 Đánh dấu xem lại</button>
+            <button class="btn btn-outline btn-sm" onclick="nextQuestion()">Câu sau ➡</button>
+          </div>
+          <button class="btn btn-danger" onclick="submitQuiz()">✅ Nộp bài & Chấm điểm</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" class="card" style="display:none;">
+        <h2>📊 Kết quả bài kiểm tra</h2>
+        <p id="result-summary" style="font-size:1.1rem; font-weight:600; margin-bottom:14px;"></p>
+        <button class="btn" onclick="resetQuizUI()" style="margin-bottom:16px;">🔄 Quay lại chọn đề</button>
+        <div id="result-review"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: LIVE CODE EDITOR -->
+    <section id="tab-editor" class="tab-panel">
+      <div class="card">
+        <h2>💻 Live Code Editor (Chỉnh sửa & Tải về trực tiếp)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="btn btn-sm" onclick="runEditorPreview()">▶ Chạy xem trước</button>
+          <button class="btn btn-outline btn-sm" onclick="loadFullPageSource()">📄 Nạp toàn bộ mã nguồn trang này</button>
+          <button class="btn btn-accent btn-sm" onclick="downloadEditorCode()">⬇ Tải về file index.html</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="code-editor">Mã nguồn HTML / CSS / JS</label>
+            <textarea id="code-editor"></textarea>
+          </div>
+          <div>
+            <label>Xem trước trực tiếp (Preview)</label>
+            <iframe id="preview-frame" title="Live Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MedPrep HP v2.0</strong> — Trang web ôn tập cá nhân dành cho sinh viên Y khoa, không phải cổng thông tin chính thức của Trường Đại học Y Dược Hải Phòng. Dữ liệu lưu cục bộ trên trình duyệt (<code>localStorage</code>).
+  </footer>
+
+  <script>
+    // ======= STORAGE KEYS (giữ nguyên tương thích v1) =======
+    const STORAGE_KEY_HISTORY = 'medprep_hp_history';
+    const STORAGE_KEY_DOCS = 'medprep_hp_docs';
+    const STORAGE_KEY_FORMULAS = 'medprep_hp_formulas';
+    const STORAGE_KEY_EXAM_SETS = 'medprep_hp_exam_sets';
+
+    // ======= DEFAULT QUESTION BANK (40 QUESTIONS) =======
+    const QUESTION_BANK = [
+      { q: "Xương nào sau đây KHÔNG thuộc khối xương sọ não?", opts: ["Xương trán", "Xương gò má", "Xương chẩm", "Xương đỉnh"], a: 1, s: "Giải phẫu", e: "Xương gò má thuộc khối xương sọ mặt, không thuộc sọ não." },
+      { q: "Van tim nào nằm giữa tâm nhĩ trái và tâm thất trái?", opts: ["Van ba lá", "Van hai lá", "Van động mạch chủ", "Van động mạch phổi"], a: 1, s: "Giải phẫu", e: "Van hai lá (van mũ ni) ngăn cách nhĩ trái và thất trái." },
+      { q: "Động mạch vành cấp máu cho tim tách ra trực tiếp từ:", opts: ["Cung động mạch chủ", "Động mạch chủ lên", "Thân động mạch phổi", "Động mạch cảnh chung"], a: 1, s: "Giải phẫu", e: "Hai động mạch vành phải và trái tách ra từ gốc động mạch chủ lên." },
+      { q: "Dây thần kinh sọ nào chi phối vận động cơ nhai?", opts: ["Dây V (Sinh ba)", "Dây VII (Mặt)", "Dây IX (Thiệt hầu)", "Dây XII (Hạ thiệt)"], a: 0, s: "Giải phẫu", e: "Nhánh hàm dưới (V3) của dây V chi phối các cơ nhai." },
+      { q: "Đơn vị chức năng cơ bản của thận là:", opts: ["Tiểu thùy thận", "Nephron", "Đài thận", "Ống góp"], a: 1, s: "Giải phẫu", e: "Mỗi thận có khoảng 1 triệu nephron đảm nhiệm lọc và tạo nước tiểu." },
+      { q: "Cơ quan nào sản xuất dịch mật?", opts: ["Túi mật", "Gan", "Tụy", "Tá tràng"], a: 1, s: "Giải phẫu", e: "Gan sản xuất dịch mật; túi mật chỉ dự trữ và cô đặc mật." },
+      { q: "Phổi phải bình thường có bao nhiêu thùy?", opts: ["1 thùy", "2 thùy", "3 thùy", "4 thùy"], a: 2, s: "Giải phẫu", e: "Phổi phải có 3 thùy (trên, giữa, dưới); phổi trái có 2 thùy." },
+      { q: "Hormone nào làm giảm đường huyết trực tiếp?", opts: ["Glucagon", "Insulin", "Cortisol", "Adrenaline"], a: 1, s: "Sinh lý", e: "Insulin do tế bào beta đảo tụy tiết ra giúp đưa glucose vào tế bào." },
+      { q: "Tế bào máu nào có chức năng chính là vận chuyển oxy?", opts: ["Bạch cầu trung tính", "Tiểu cầu", "Hồng cầu", "Lympho bào"], a: 2, s: "Sinh lý", e: "Hồng cầu chứa Hemoglobin (Hb) gắn và vận chuyển oxy." },
+      { q: "Nhóm máu nào được coi là nhóm máu 'chuyên nhận' trong truyền hồng cầu?", opts: ["Nhóm O", "Nhóm A", "Nhóm B", "Nhóm AB"], a: 3, s: "Sinh lý", e: "Nhóm AB không có kháng thể anti-A và anti-B trong huyết tương." },
+      { q: "Áp suất keo của huyết tương chủ yếu do protein nào tạo ra?", opts: ["Fibrinogen", "Albumin", "Globulin", "Hemoglobin"], a: 1, s: "Sinh lý", e: "Albumin tạo khoảng 75-80% áp suất keo huyết tương." },
+      { q: "Trung tâm điều hòa nhịp thở cơ bản nằm ở:", opts: ["Vỏ não", "Tiểu não", "Hành não và cầu não", "Tủy sống cổ"], a: 2, s: "Sinh lý", e: "Trung tâm hô hấp nằm ở thân não (hành não và cầu não)." },
+      { q: "Cung lượng tim (CO) được tính bằng công thức:", opts: ["CO = HR + SV", "CO = HR × SV", "CO = HR / SV", "CO = BP × SV"], a: 1, s: "Sinh lý", e: "Cung lượng tim bằng tần số tim (HR) nhân với thể tích tâm thu (SV)." },
+      { q: "Enzyme nào giúp tiêu hóa tinh bột ngay tại khoang miệng?", opts: ["Pepsin", "Lipase", "Amylase nước bọt", "Trypsin"], a: 2, s: "Sinh lý", e: "Amylase nước bọt thủy phân tinh bột chín thành maltose và dextrin." },
+      { q: "Điện thế hoạt động ở tế bào thần kinh bắt đầu khử cực nhanh do mở kênh:", opts: ["Kênh K+", "Kênh Na+ phụ thuộc điện thế", "Kênh Cl-", "Kênh Ca2+"], a: 1, s: "Sinh lý", e: "Na+ ồ ạt đi vào trong tế bào gây khử cực nhanh." },
+      { q: "Đơn phân cấu tạo nên phân tử protein là:", opts: ["Nucleotide", "Acid amin", "Glucose", "Acid béo"], a: 1, s: "Hóa sinh", e: "Protein là chuỗi polypeptide cấu tạo từ các acid amin." },
+      { q: "Trong quá trình đường phân (glycolysis), 1 phân tử glucose tạo ra bao nhiêu ATP thuần?", opts: ["1 ATP", "2 ATP", "4 ATP", "38 ATP"], a: 1, s: "Hóa sinh", e: "Đường phân tiêu tốn 2 ATP và tạo 4 ATP, thu thuần 2 ATP." },
+      { q: "Chu trình Krebs diễn ra tại bào quan nào?", opts: ["Ribosome", "Lưới nội chất trơn", "Chất nền ty thể", "Nhân tế bào"], a: 2, s: "Hóa sinh", e: "Chu trình acid citric xảy ra trong chất nền (matrix) ty thể." },
+      { q: "Bệnh Scorbut (chảy máu chân răng) là do thiếu vitamin nào?", opts: ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"], a: 2, s: "Hóa sinh", e: "Vitamin C cần thiết cho tổng hợp collagen." },
+      { q: "Chỉ số pH sinh lý bình thường của máu động mạch là:", opts: ["6.80 - 7.00", "7.15 - 7.25", "7.35 - 7.45", "7.55 - 7.65"], a: 2, s: "Hóa sinh", e: "Máu động mạch người bình thường có pH từ 7.35 đến 7.45." },
+      { q: "Enzyme nào chịu trách nhiệm xúc tác phản ứng sao mã ngược (từ RNA tạo DNA)?", opts: ["DNA polymerase", "RNA polymerase", "Reverse transcriptase", "Helicase"], a: 2, s: "Hóa sinh", e: "Reverse transcriptase có ở retrovirus như HIV." },
+      { q: "Bộ ba mở đầu (start codon) trên mRNA mã hóa acid amin nào ở sinh vật nhân thực?", opts: ["Valine", "Methionine (AUG)", "Tryptophan", "Leucine"], a: 1, s: "Sinh học - Di truyền", e: "AUG là codon mở đầu mã hóa Methionine." },
+      { q: "Hội chứng Down là do đột biến lệch bội nào?", opts: ["Trisomy 13", "Trisomy 18", "Trisomy 21", "Monosomy X"], a: 2, s: "Sinh học - Di truyền", e: "Hội chứng Down do có 3 nhiễm sắc thể số 21." },
+      { q: "Bào quan nào được ví là 'nhà máy sản xuất năng lượng' của tế bào?", opts: ["Bộ máy Golgi", "Lysosome", "Ty thể", "Ribosome"], a: 2, s: "Sinh học - Di truyền", e: "Ty thể tổng hợp phần lớn ATP qua hô hấp tế bào." },
+      { q: "Trong cấu trúc DNA, base nitơ Adenine (A) liên kết bổ sung với:", opts: ["Cytosine (C)", "Guanine (G)", "Thymine (T)", "Uracil (U)"], a: 2, s: "Sinh học - Di truyền", e: "A liên kết với T bằng 2 liên kết hydro." },
+      { q: "Giai đoạn nào trong nguyên phân các nhiễm sắc thể xếp thành một hàng trên mặt phẳng xích đạo?", opts: ["Kỳ đầu", "Kỳ giữa", "Kỳ sau", "Kỳ cuối"], a: 1, s: "Sinh học - Di truyền", e: "Ở kỳ giữa, NST co xoắn cực đại và xếp trên mặt phẳng xích đạo." },
+      { q: "Bệnh mù màu đỏ - lục di truyền theo quy luật nào?", opts: ["Gen trội trên NST thường", "Gen lặn trên NST thường", "Gen lặn liên kết NST X", "Di truyền ty thể"], a: 2, s: "Sinh học - Di truyền", e: "Mù màu đỏ - lục do gen lặn trên NST giới tính X quy định." },
+      { q: "Vi khuẩn Gram dương bắt màu gì sau khi nhuộm Gram hoàn chỉnh?", opts: ["Màu đỏ / hồng", "Màu tím xanh", "Màu vàng", "Không bắt màu"], a: 1, s: "Vi sinh", e: "Lớp peptidoglycan dày giữ phức hợp tím tinh thể - iod." },
+      { q: "Thành phần cấu tạo nào giúp vi khuẩn chống lại sự thực bào?", opts: ["Lông (Flagella)", "Vỏ (Capsule)", "Pili", "Plasmid"], a: 1, s: "Vi sinh", e: "Vỏ (capsule) giúp vi khuẩn tránh bị thực bào." },
+      { q: "Vi khuẩn nào là tác nhân chính gây viêm loét dạ dày - tá tràng?", opts: ["Escherichia coli", "Helicobacter pylori", "Salmonella typhi", "Vibrio cholerae"], a: 1, s: "Vi sinh", e: "H. pylori tiết men urease giúp tồn tại trong acid dạ dày." },
+      { q: "Phương pháp tiệt trùng bằng hơi nước bão hòa dưới áp suất cao (Autoclave) thường dùng:", opts: ["100°C trong 5 phút", "121°C trong 15-20 phút", "60°C trong 30 phút", "160°C trong 10 phút"], a: 1, s: "Vi sinh", e: "Autoclave chuẩn ở 121°C, 1 atm (15 psi) trong 15-20 phút." },
+      { q: "Virus HIV tấn công chủ yếu vào tế bào miễn dịch nào?", opts: ["Lympho B", "Lympho T CD4+", "Bạch cầu ái toan", "Tương bào"], a: 1, s: "Vi sinh", e: "HIV gắn vào thụ thể CD4 trên tế bào lympho T hỗ trợ." },
+      { q: "Kháng thể nào có kích thước lớn nhất và xuất hiện sớm nhất?", opts: ["IgG", "IgA", "IgM", "IgE"], a: 2, s: "Vi sinh", e: "IgM có cấu trúc pentamer lớn và xuất hiện sớm nhất." },
+      { q: "Thuốc giải độc đặc hiệu khi ngộ độc cấp Paracetamol là:", opts: ["Atropine", "Naloxone", "N-acetylcysteine (NAC)", "Flumazenil"], a: 2, s: "Dược lý", e: "NAC giúp phục hồi glutathione ở gan để giải độc NAPQI." },
+      { q: "Cơ chế tác dụng chính của kháng sinh nhóm Penicillin là:", opts: ["Ức chế tổng hợp protein 30S", "Ức chế tổng hợp vách tế bào vi khuẩn", "Ức chế DNA gyrase", "Phá hủy màng bào tương"], a: 1, s: "Dược lý", e: "Nhóm beta-lactam ức chế tổng hợp peptidoglycan vách tế bào." },
+      { q: "Chỉ số sinh khả dụng (Bioavailability - F) đường tiêm tĩnh mạch (IV) là:", opts: ["50%", "75%", "90%", "100%"], a: 3, s: "Dược lý", e: "Tiêm tĩnh mạch vào thẳng tuần hoàn chung nên F = 100%." },
+      { q: "Atropine thuộc nhóm thuốc nào?", opts: ["Cường đối giao cảm", "Hủy đối giao cảm (kháng cholinergic)", "Cường giao cảm", "Chẹn beta"], a: 1, s: "Dược lý", e: "Atropine là chất đối kháng cạnh tranh tại thụ thể muscarinic." },
+      { q: "Tác dụng phụ điển hình của nhóm ức chế men chuyển (ACEi) là:", opts: ["Ho khan kéo dài", "Tăng đường huyết", "Hạ kali máu", "Buồn ngủ"], a: 0, s: "Dược lý", e: "ACEi làm tích tụ bradykinin ở đường hô hấp gây ho khan." },
+      { q: "Độc tính nghiêm trọng khi dùng kháng sinh Aminoglycoside (Gentamicin) là:", opts: ["Độc gan và tụy", "Độc thận và độc tai", "Vàng răng ở trẻ em", "Suy tủy"], a: 1, s: "Dược lý", e: "Gây độc thận và ốc tai - tiền đình." },
+      { q: "Naloxone là thuốc đối kháng đặc hiệu trong ngộ độc cấp nhóm:", opts: ["Benzodiazepine", "Opioid (Morphine, Heroin)", "Phospho hữu cơ", "Sắt"], a: 1, s: "Dược lý", e: "Naloxone đối kháng cạnh tranh tại thụ thể opioid." }
+    ];
+
+    const DEFAULT_FORMULAS = [
+      { id: 1, name: "Cung lượng tim (CO)", subject: "Sinh lý", expr: "CO = HR × SV", note: "HR: Tần số tim (nhịp/phút); SV: Thể tích tâm thu (mL/nhịp).", mastered: false },
+      { id: 2, name: "Huyết áp động mạch trung bình (MAP)", subject: "Sinh lý", expr: "MAP = DBP + 1/3 (SBP - DBP)", note: "DBP: Huyết áp tâm trương; SBP: Huyết áp tâm thu.", mastered: false },
+      { id: 3, name: "Sức cản mạch ngoại vi (TPR)", subject: "Sinh lý", expr: "TPR = ΔP / CO", note: "ΔP: Chênh lệch áp suất giữa động mạch và tĩnh mạch.", mastered: false },
+      { id: 4, name: "Độ thanh thải Creatinine (Cockcroft-Gault)", subject: "Dược lý", expr: "CrCl = [(140 - Tuổi) × Cân nặng] / (72 × SCr)", note: "Nhân thêm 0.85 đối với nữ giới.", mastered: false },
+      { id: 5, name: "Chỉ số khối cơ thể (BMI)", subject: "Giải phẫu", expr: "BMI = Cân nặng (kg) / [Chiều cao (m)]²", note: "Đánh giá tình trạng dinh dưỡng (bình thường châu Á: 18.5 - 22.9).", mastered: false },
+      { id: 6, name: "Phương trình Henderson-Hasselbalch", subject: "Hóa sinh", expr: "pH = pKa + log([HCO3⁻] / (0.03 × PaCO2))", note: "Dùng đánh giá thăng bằng acid-base máu động mạch.", mastered: false }
+    ];
+
+    // ======= STORAGE HELPERS =======
+    function getHistory() { return JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]'); }
+    function getDocs() { return JSON.parse(localStorage.getItem(STORAGE_KEY_DOCS) || '[]'); }
+    function getFormulas() {
+      const saved = localStorage.getItem(STORAGE_KEY_FORMULAS);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY_FORMULAS, JSON.stringify(DEFAULT_FORMULAS));
+        return DEFAULT_FORMULAS.slice();
+      }
+      return JSON.parse(saved);
+    }
+    function getExamSets() { return JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_SETS) || '{}'); }
+
+    function getAllSubjects() {
+      const set = new Set(["Giải phẫu", "Sinh lý", "Hóa sinh", "Sinh học - Di truyền", "Vi sinh", "Dược lý"]);
+      getDocs().forEach(d => { if (d.subject) set.add(d.subject.trim()); });
+      getFormulas().forEach(f => { if (f.subject) set.add(f.subject.trim()); });
+      return Array.from(set);
+    }
+
+    function syncSubjectDropdowns() {
+      const subs = getAllSubjects();
+      const fillSelect = (id, firstLabel) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = `<option value="">${firstLabel}</option>` + subs.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (subs.includes(prev)) el.value = prev;
+      };
+      fillSelect('doc-filter-subject', 'Tất cả môn');
+      fillSelect('f-filter-subject', 'Tất cả môn');
+      fillSelect('fp-subject', 'Tất cả môn học');
+      fillSelect('exam-gen-subject', '-- Chọn môn học --');
+    }
+
+    // ======= NAVIGATION =======
+    function switchTab(tabName) {
+      document.querySelectorAll('#main-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+      syncSubjectDropdowns();
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'docs') renderDocs();
+      if (tabName === 'subjects') renderSubjectsGrouped();
+      if (tabName === 'formulas') { renderFormulas(); initFormulaPractice(false); }
+      if (tabName === 'exams') renderGeneratedExamSets();
+    }
+    document.querySelectorAll('#main-nav button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ======= DASHBOARD =======
+    function renderDashboard() {
+      const history = getHistory();
+      const docs = getDocs();
+      const formulas = getFormulas();
+      document.getElementById('stat-total-tests').textContent = history.length;
+      document.getElementById('stat-docs').textContent = `${docs.length} / ${formulas.length}`;
+      const avg = history.length ? (history.reduce((s, x) => s + Number(x.score), 0) / history.length).toFixed(1) : '0.0';
+      document.getElementById('stat-avg-score').textContent = avg;
+      const uniqueDays = [...new Set(history.map(h => h.date.split(' ')[0]))].length;
+      document.getElementById('stat-streak').textContent = uniqueDays + ' ngày';
+
+      const tbody = document.getElementById('history-body');
+      if (!history.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted); text-align:center;">Chưa có dữ liệu làm bài.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = history.slice(-8).reverse().map(h => `
+        <tr><td>${h.date}</td><td>${h.mode}</td><td>${h.correct}/${h.total}</td><td><strong>${h.score}</strong></td></tr>
+      `).join('');
+    }
+
+    // ======= DOCUMENTS & GROUPED SUBJECTS =======
+    function generateSummaryTemplate() {
+      const title = document.getElementById('doc-title').value.trim() || 'Bài học chưa đặt tên';
+      const subject = document.getElementById('doc-subject').value.trim() || 'Chung';
+      const raw = document.getElementById('doc-notes').value.trim();
+      document.getElementById('doc-notes').value = `📌 TÓM TẮT Y KHOA: ${title} (${subject})
+1. Mục tiêu trọng tâm:
+   - Nắm vững định nghĩa, cấu trúc và cơ chế chính.
+2. Nội dung cốt lõi:
+   ${raw ? raw.split('\n').map(l => '- ' + l).join('\n   ') : '- [Điền ý chính bài học tại đây]'}
+3. Điểm dễ nhầm lẫn khi thi trắc nghiệm:
+   - ...
+4. Liên hệ lâm sàng:
+   - ...`;
+    }
+
+    function saveDocument() {
+      const title = document.getElementById('doc-title').value.trim();
+      const subject = document.getElementById('doc-subject').value.trim() || 'Khác';
+      const link = document.getElementById('doc-link').value.trim();
+      const notes = document.getElementById('doc-notes').value.trim();
+      const fileInput = document.getElementById('doc-file');
+      const fileName = fileInput.files.length ? fileInput.files[0].name : '';
+
+      if (!title) { alert('Vui lòng nhập tiêu đề bài học!'); return; }
+      const docs = getDocs();
+      docs.push({ id: Date.now(), title, subject, link, fileName, summary: notes || 'Chưa có tóm tắt.', date: new Date().toLocaleDateString('vi-VN') });
+      localStorage.setItem(STORAGE_KEY_DOCS, JSON.stringify(docs));
+      document.getElementById('doc-title').value = '';
+      document.getElementById('doc-link').value = '';
+      document.getElementById('doc-notes').value = '';
+      fileInput.value = '';
+      syncSubjectDropdowns();
+      renderDocs();
+      renderDashboard();
+      alert(`Đã lưu và gộp vào môn "${subject}"!`);
+    }
+
+    function deleteDoc(id) {
+      localStorage.setItem(STORAGE_KEY_DOCS, JSON.stringify(getDocs().filter(d => d.id !== id)));
+      renderDocs();
+      renderSubjectsGrouped();
+      renderDashboard();
+    }
+
+    function renderDocs() {
+      const q = (document.getElementById('doc-search').value || '').toLowerCase();
+      const sub = document.getElementById('doc-filter-subject').value;
+      const docs = getDocs().filter(d => {
+        const matchSub = !sub || d.subject === sub;
+        const matchQ = !q || d.title.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
+      const container = document.getElementById('docs-list');
+      if (!docs.length) {
+        container.innerHTML = '<p style="color:var(--muted);">Chưa có bài học phù hợp.</p>';
+        return;
+      }
+      container.innerHTML = docs.slice().reverse().map(d => `
+        <div class="doc-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${d.title}</strong>
+            <button class="btn btn-danger btn-sm" onclick="deleteDoc(${d.id})">Xóa</button>
+          </div>
+          <div class="doc-meta">
+            <span class="badge">${d.subject}</span> Ngày: ${d.date}
+            ${d.fileName ? ` | Tệp: ${d.fileName}` : ''}
+            ${d.link ? ` | <a href="${d.link}" target="_blank" rel="noopener">Mở link ↗</a>` : ''}
+          </div>
+          <div class="doc-summary">${d.summary}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderSubjectsGrouped() {
+      const docs = getDocs();
+      const formulas = getFormulas();
+      const grouped = {};
+      docs.forEach(d => {
+        if (!grouped[d.subject]) grouped[d.subject] = [];
+        grouped[d.subject].push(d);
+      });
+      const container = document.getElementById('subjects-container');
+      const keys = Object.keys(grouped);
+      if (!keys.length) {
+        container.innerHTML = '<p style="color:var(--muted);">Bạn chưa tải bài học nào. Hãy sang tab <strong>Tải bài học</strong> để thêm bài đầu tiên — các bài cùng môn sẽ tự động gộp vào đây!</p>';
+        return;
+      }
+      container.innerHTML = keys.map(sub => {
+        const list = grouped[sub];
+        const fCount = formulas.filter(f => f.subject === sub).length;
+        return `
+          <div class="subject-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3>📁 Môn: ${sub}</h3>
+              <div>
+                <span class="badge">${list.length} bài</span>
+                <span class="badge badge-accent">${fCount} công thức</span>
+              </div>
+            </div>
+            <ul style="padding-left:18px; margin-bottom:12px; font-size:0.9rem;">
+              ${list.map(d => `<li style="margin-bottom:4px;"><strong>${d.title}</strong> (${d.date})</li>`).join('')}
+            </ul>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-accent btn-sm" onclick="quickGenerate10('${sub.replace(/'/g, "\\'")}')">⚡ Tạo 10 đề thi (30p/đề)</button>
+              <button class="btn btn-outline btn-sm" onclick="jumpToFormulaSubject('${sub.replace(/'/g, "\\'")}')">📐 Luyện công thức môn này</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function quickGenerate10(sub) {
+      switchTab('exams');
+      document.getElementById('exam-gen-subject').value = sub;
+      generate10ExamsForSubject();
+    }
+
+    function jumpToFormulaSubject(sub) {
+      switchTab('formulas');
+      document.getElementById('fp-subject').value = sub;
+      initFormulaPractice(true);
+    }
+
+    // ======= FORMULAS & PRACTICE ROOM =======
+    function saveFormula() {
+      const name = document.getElementById('f-name').value.trim();
+      const subject = document.getElementById('f-subject').value.trim() || 'Khác';
+      const expr = document.getElementById('f-expr').value.trim();
+      const note = document.getElementById('f-note').value.trim();
+      if (!name || !expr) { alert('Vui lòng nhập Tên công thức và Biểu thức!'); return; }
+      const list = getFormulas();
+      list.push({ id: Date.now(), name, subject, expr, note, mastered: false });
+      localStorage.setItem(STORAGE_KEY_FORMULAS, JSON.stringify(list));
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-expr').value = '';
+      document.getElementById('f-note').value = '';
+      syncSubjectDropdowns();
+      renderFormulas();
+      initFormulaPractice(false);
+    }
+
+    function deleteFormula(id) {
+      localStorage.setItem(STORAGE_KEY_FORMULAS, JSON.stringify(getFormulas().filter(f => f.id !== id)));
+      renderFormulas();
+      initFormulaPractice(false);
+    }
+
+    function renderFormulas() {
+      const q = (document.getElementById('f-search').value || '').toLowerCase();
+      const sub = document.getElementById('f-filter-subject').value;
+      const list = getFormulas().filter(f => {
+        const matchSub = !sub || f.subject === sub;
+        const matchQ = !q || f.name.toLowerCase().includes(q) || f.expr.toLowerCase().includes(q) || (f.note || '').toLowerCase().includes(q);
+        return matchSub && matchQ;
+      });
+      const container = document.getElementById('formulas-list');
+      if (!list.length) {
+        container.innerHTML = '<p style="color:var(--muted);">Không tìm thấy công thức phù hợp.</p>';
+        return;
+      }
+      container.innerHTML = list.map(f => `
+        <div class="formula-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${f.name}</strong>
+            <button class="btn btn-danger btn-sm" onclick="deleteFormula(${f.id})">Xóa</button>
+          </div>
+          <div style="margin-top:4px;">
+            <span class="badge">${f.subject}</span>
+            ${f.mastered ? '<span class="badge badge-accent">Đã thuộc</span>' : ''}
+          </div>
+          <div class="formula-expr">${f.expr}</div>
+          <div style="font-size:0.86rem; color:var(--muted);">${f.note || ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function exportFormulasJSON() {
+      const blob = new Blob([JSON.stringify(getFormulas(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cong_thuc_y_khoa.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importFormulasJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid');
+          const merged = getFormulas().concat(imported.map(x => ({ ...x, id: Date.now() + Math.random() })));
+          localStorage.setItem(STORAGE_KEY_FORMULAS, JSON.stringify(merged));
+          syncSubjectDropdowns();
+          renderFormulas();
+          initFormulaPractice(false);
+          alert(`Đã nhập thành công ${imported.length} công thức!`);
+        } catch {
+          alert('Tệp JSON không đúng định dạng mảng công thức.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Flashcard practice state
+    let fpDeck = [];
+    let fpIdx = 0;
+
+    function initFormulaPractice(shouldShuffle) {
+      const sub = document.getElementById('fp-subject').value;
+      fpDeck = getFormulas().filter(f => !sub || f.subject === sub);
+      if (shouldShuffle) fpDeck = shuffle(fpDeck);
+      fpIdx = 0;
+      renderFormulaCard();
+    }
+
+    function renderFormulaCard() {
+      const ans = document.getElementById('fp-answer');
+      ans.classList.remove('show');
+      if (!fpDeck.length) {
+        document.getElementById('fp-badge').textContent = 'Trống';
+        document.getElementById('fp-question').textContent = 'Chưa có công thức nào cho môn này.';
+        document.getElementById('fp-counter').textContent = '0 / 0';
+        return;
+      }
+      const c = fpDeck[fpIdx];
+      document.getElementById('fp-badge').textContent = `${c.subject} ${c.mastered ? '• ✅ Đã thuộc' : ''}`;
+      document.getElementById('fp-question').textContent = c.name;
+      document.getElementById('fp-expr').textContent = c.expr;
+      document.getElementById('fp-note').textContent = c.note || '';
+      document.getElementById('fp-counter').textContent = `Thẻ ${fpIdx + 1} / ${fpDeck.length}`;
+    }
+
+    function toggleFormulaAnswer() {
+      if (!fpDeck.length) return;
+      document.getElementById('fp-answer').classList.toggle('show');
+    }
+
+    function nextFormulaCard() {
+      if (!fpDeck.length) return;
+      fpIdx = (fpIdx + 1) % fpDeck.length;
+      renderFormulaCard();
+    }
+
+    function markFormulaCard(isMastered) {
+      if (!fpDeck.length) return;
+      const current = fpDeck[fpIdx];
+      const all = getFormulas().map(f => f.id === current.id ? { ...f, mastered: isMastered } : f);
+      localStorage.setItem(STORAGE_KEY_FORMULAS, JSON.stringify(all));
+      fpDeck[fpIdx].mastered = isMastered;
+      renderFormulas();
+      nextFormulaCard();
+    }
+
+    // ======= 10 EXAMS GENERATOR PER SUBJECT (30 MIN) =======
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionPoolForSubject(sub) {
+      const base = QUESTION_BANK.filter(q => q.s === sub);
+      // Bổ sung câu hỏi tự động từ công thức của môn
+      const fQuestions = getFormulas().filter(f => f.subject === sub).map(f => {
+        const distractors = getFormulas().filter(x => x.id !== f.id).map(x => x.expr);
+        const opts = shuffle([f.expr, ...shuffle(distractors).slice(0, 3)]);
+        return {
+          q: `Công thức đúng cho "${f.name}" là:`,
+          opts: opts.length >= 2 ? opts : [f.expr, "Không xác định"],
+          a: opts.indexOf(f.expr),
+          s: sub,
+          e: f.note || `Công thức chuẩn: ${f.expr}`
+        };
+      });
+      // Nếu vẫn ít hơn số câu yêu cầu, trộn thêm câu từ ngân hàng chung
+      const combined = [...base, ...fQuestions];
+      return combined.length >= 5 ? combined : [...combined, ...shuffle(QUESTION_BANK)];
+    }
+
+    function generate10ExamsForSubject() {
+      const sub = document.getElementById('exam-gen-subject').value;
+      if (!sub) { alert('Vui lòng chọn một môn học!'); return; }
+      const count = Math.min(40, Math.max(5, parseInt(document.getElementById('exam-gen-count').value || '20', 10)));
+      const pool = buildQuestionPoolForSubject(sub);
+
+      const sets = [];
+      for (let i = 1; i <= 10; i++) {
+        // Xáo trộn thứ tự câu hỏi và cả đáp án
+        let picked = shuffle(pool);
+        while (picked.length < count) picked = picked.concat(shuffle(QUESTION_BANK));
+        picked = picked.slice(0, count).map(q => {
+          const correctText = q.opts[q.a];
+          const newOpts = shuffle(q.opts);
+          return { ...q, opts: newOpts, a: newOpts.indexOf(correctText) };
+        });
+        sets.push({ code: `Đề ${String(i).padStart(2, '0')}`, durationMin: 30, questions: picked });
+      }
+      const allSets = getExamSets();
+      allSets[sub] = sets;
+      localStorage.setItem(STORAGE_KEY_EXAM_SETS, JSON.stringify(allSets));
+      renderGeneratedExamSets();
+    }
+
+    function renderGeneratedExamSets() {
+      const allSets = getExamSets();
+      const container = document.getElementById('generated-exams-container');
+      const subs = Object.keys(allSets);
+      if (!subs.length) {
+        container.innerHTML = '<div class="card"><p style="color:var(--muted);">Chưa có bộ đề nào được tạo. Chọn môn học ở trên và bấm <strong>Tạo ngay 10 đề thi</strong>.</p></div>';
+        return;
+      }
+      container.innerHTML = subs.map(sub => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2>📘 Bộ 10 đề thi môn: ${sub} (30 phút / đề)</h2>
+            <button class="btn btn-danger btn-sm" onclick="deleteExamSet('${sub.replace(/'/g, "\\'")}')">Xóa bộ đề</button>
+          </div>
+          <div class="exam-grid">
+            ${allSets[sub].map((ex, idx) => `
+              <div class="exam-tile">
+                <div>
+                  <strong>${ex.code} — ${sub}</strong>
+                  <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">${ex.questions.length} câu • ⏱ 30 phút</div>
+                </div>
+                <button class="btn btn-accent btn-sm" onclick="startCustomExam('${sub.replace(/'/g, "\\'")}', ${idx})">▶ Bắt đầu làm bài</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteExamSet(sub) {
+      const all = getExamSets();
+      delete all[sub];
+      localStorage.setItem(STORAGE_KEY_EXAM_SETS, JSON.stringify(all));
+      renderGeneratedExamSets();
+    }
+
+    // ======= QUIZ ENGINE =======
+    let activeQuestions = [];
+    let userAnswers = [];
+    let flaggedQuestions = new Set();
+    let currentIdx = 0;
+    let timerInterval = null;
+    let remainingSec = 0;
+    let currentModeName = '';
+
+    function launchQuiz(questions, durationSec, modeTitle) {
+      switchTab('quiz');
+      activeQuestions = questions;
+      userAnswers = new Array(questions.length).fill(null);
+      flaggedQuestions.clear();
+      currentIdx = 0;
+      remainingSec = durationSec;
+      currentModeName = modeTitle;
+
+      document.getElementById('quiz-setup').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-active').style.display = 'block';
+      document.getElementById('quiz-mode-title').textContent = modeTitle;
+
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        updateTimerDisplay();
+        if (remainingSec <= 0) submitQuiz();
+      }, 1000);
+
+      renderQuestion();
+      renderPalette();
+    }
+
+    function startExam(mode) {
+      const count = mode === 'daily' ? 15 : 40;
+      const sec = mode === 'daily' ? 10 * 60 : 20 * 60;
+      const title = mode === 'daily' ? 'Daily Test (15 câu)' : 'Đề tổng hợp (40 câu)';
+      launchQuiz(shuffle(QUESTION_BANK).slice(0, count), sec, title);
+    }
+
+    function startCustomExam(sub, idx) {
+      const ex = getExamSets()[sub]?.[idx];
+      if (!ex) return;
+      launchQuiz(ex.questions, 30 * 60, `${sub} — ${ex.code} (30p)`);
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+      const s = String(remainingSec % 60).padStart(2, '0');
+      document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+    }
+
+    function renderPalette() {
+      document.getElementById('q-palette').innerHTML = activeQuestions.map((_, i) => {
+        const cls = ['q-dot'];
+        if (i === currentIdx) cls.push('current');
+        if (userAnswers[i] !== null) cls.push('answered');
+        if (flaggedQuestions.has(i)) cls.push('flagged');
+        return `<button class="${cls.join(' ')}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIdx];
+      document.getElementById('quiz-progress').textContent = `Câu ${currentIdx + 1} / ${activeQuestions.length} (${q.s})`;
+      document.getElementById('q-container').innerHTML = `
+        <p style="font-size:1.05rem; font-weight:600; margin-bottom:14px;">Câu ${currentIdx + 1}: ${q.q}</p>
+        ${q.opts.map((opt, idx) => `
+          <button class="option-btn ${userAnswers[currentIdx] === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+            <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+          </button>
+        `).join('')}
+      `;
+    }
+
+    function selectOption(idx) { userAnswers[currentIdx] = idx; renderQuestion(); renderPalette(); }
+    function jumpTo(i) { currentIdx = i; renderQuestion(); renderPalette(); }
+    function prevQuestion() { if (currentIdx > 0) jumpTo(currentIdx - 1); }
+    function nextQuestion() { if (currentIdx < activeQuestions.length - 1) jumpTo(currentIdx + 1); }
+    function toggleFlag() {
+      if (flaggedQuestions.has(currentIdx)) flaggedQuestions.delete(currentIdx);
+      else flaggedQuestions.add(currentIdx);
+      renderPalette();
+    }
+
+    function submitQuiz() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      activeQuestions.forEach((q, i) => { if (userAnswers[i] === q.a) correct++; });
+      const score = ((correct / activeQuestions.length) * 10).toFixed(2);
+
+      const history = getHistory();
+      history.push({
+        date: new Date().toLocaleDateString('vi-VN') + ' ' + new Date().toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}),
+        mode: currentModeName, correct, total: activeQuestions.length, score
+      });
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+
+      document.getElementById('quiz-active').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('result-summary').textContent = `Bạn trả lời đúng ${correct}/${activeQuestions.length} câu — Điểm số: ${score} / 10`;
+
+      document.getElementById('result-review').innerHTML = activeQuestions.map((q, i) => {
+        const ua = userAnswers[i];
+        const isOk = ua === q.a;
+        return `
+          <div style="border-bottom:1px solid var(--border); padding:12px 0;">
+            <p style="font-weight:600;">${isOk ? '✅' : '❌'} Câu ${i + 1}: ${q.q}</p>
+            <p style="font-size:0.9rem; margin-top:4px;">
+              Bạn chọn: <strong>${ua !== null ? String.fromCharCode(65 + ua) + '. ' + q.opts[ua] : 'Chưa trả lời'}</strong> |
+              Đáp án đúng: <strong style="color:#137333;">${String.fromCharCode(65 + q.a)}. ${q.opts[q.a]}</strong>
+            </p>
+            <div class="explain-box"><strong>Giải thích:</strong> ${q.e}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetQuizUI() {
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-setup').style.display = 'block';
+    }
+
+    // ======= LIVE CODE EDITOR =======
+    const DEFAULT_FLASHCARD = `<!DOCTYPE html>
+<html lang="vi">
+<body style="font-family:sans-serif; padding:20px; background:#f4f7fb;">
+  <div style="background:#fff; padding:20px; border-radius:12px; border-left:5px solid #0b63ce; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+    <h3 style="color:#0b63ce; margin-top:0;">🃏 Flashcard Mẫu - Công thức Sinh lý</h3>
+    <p><strong>Câu hỏi:</strong> Huyết áp động mạch trung bình (MAP) tính như thế nào?</p>
+    <details style="margin-top:10px;">
+      <summary style="cursor:pointer; font-weight:bold; color:#00a896;">Xem đáp án</summary>
+      <p style="margin-top:8px;">MAP = DBP + 1/3 (SBP - DBP)</p>
+    </details>
+  </div>
+</body>
+</html>`;
+
+    function initEditor() {
+      document.getElementById('code-editor').value = DEFAULT_FLASHCARD;
+      runEditorPreview();
+    }
+    function runEditorPreview() {
+      document.getElementById('preview-frame').srcdoc = document.getElementById('code-editor').value;
+    }
+    function loadFullPageSource() {
+      document.getElementById('code-editor').value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+    function downloadEditorCode() {
+      const blob = new Blob([document.getElementById('code-editor').value], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Init
+    syncSubjectDropdowns();
+    renderDashboard();
+    renderDocs();
+    renderSubjectsGrouped();
+    renderFormulas();
+    initFormulaPractice(false);
+    renderGeneratedExamSets();
+    initEditor();
+  </script>
+</body>
+</html>
